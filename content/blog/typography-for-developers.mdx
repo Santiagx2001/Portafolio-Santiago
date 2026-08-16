@@ -1,0 +1,183 @@
+---
+title: "Diseño para desarrolladores: por qué importa la tipografía"
+date: "2024-05-22"
+category: "Diseño"
+excerpt: "La tipografía es el 90% del diseño web. Aquí explico por qué y cómo elegir las fuentes correctas para tus proyectos."
+image: "/blog/typography.jpg"
+---
+
+# Diseño para desarrolladores: por qué importa la tipografía
+
+Como desarrolladores, solemos enfocarnos en la funcionalidad: que el código funcione, que la API responda rápido, que no haya bugs. Pero hay un aspecto del desarrollo web que frecuentemente ignoramos y que puede hacer o deshacer un proyecto: **la tipografía**.
+
+> La tipografía no es solo elegir una fuente bonita. Es el sistema que hace que el contenido sea legible, comprensible y agradable de leer.
+
+## La tipografía es el diseño
+
+Cuando eliminas imágenes, colores y layout de una página web, lo que queda es tipografía. Y si esa tipografía no funciona, el diseño completo se cae.
+
+### Estadísticas que lo demuestran
+
+- El **95%** de la información en la web es texto
+- Los usuarios juzgan la credibilidad de un sitio en **0.05 segundos**
+- La legibilidad afecta directamente la **retención de usuarios**
+- Una buena tipografía puede aumentar la comprensión lectora hasta en **20%**
+
+## Conceptos fundamentales
+
+### Jerarquía tipográfica
+
+La jerarquía es lo que guía el ojo del lector a través del contenido. Sin ella, todo parece igual de importante.
+
+```mermaid
+flowchart TD
+    A[H1 - Título principal] --> B[H2 - Secciones]
+    B --> C[H3 - Subsecciones]
+    C --> D[Párrafos - Cuerpo]
+    D --> E[Small - Notas, captions]
+```
+
+Cada nivel debe ser claramente distinguible del anterior. No se trata solo de tamaño, también de peso, color y espaciado.
+
+### Escala tipográfica
+
+Usar una escala consistente hace que las proporciones se sientan naturales. Una de las más comunes es la **escala modular** basada en 1.25 (major third):
+
+| Nivel | Tamaño | Uso |
+|-------|--------|-----|
+| H1 | 2.44rem | Títulos principales |
+| H2 | 1.95rem | Secciones |
+| H3 | 1.56rem | Subsecciones |
+| H4 | 1.25rem | Subtítulos |
+| Body | 1rem | Texto base |
+| Small | 0.8rem | Notas, metadata |
+
+### Ritmo vertical
+
+El espaciado entre elementos debe seguir un ritmo consistente. Si tu línea base es 1.5rem, todos los márgenes deberían ser múltiplos de ese valor.
+
+```css
+/* Sistema de espaciado basado en ritmo vertical */
+:root {
+  --rhythm: 1.5rem;
+  
+  --space-1: calc(var(--rhythm) * 0.5);  /* 0.75rem */
+  --space-2: var(--rhythm);               /* 1.5rem */
+  --space-3: calc(var(--rhythm) * 2);     /* 3rem */
+  --space-4: calc(var(--rhythm) * 3);     /* 4.5rem */
+}
+
+h1 { margin-bottom: var(--space-3); }
+h2 { margin-bottom: var(--space-2); }
+p  { margin-bottom: var(--space-2); }
+```
+
+## Cómo elegir una fuente
+
+### 1. Define el tono
+
+¿Tu proyecto es serio o casual? ¿Moderno o clásico? La fuente debe reflejar la personalidad de tu marca.
+
+> Una fuente serif transmite tradición y autoridad. Una sans-serif moderna comunica limpieza y minimalismo.
+
+### 2. Prioriza la legibilidad
+
+Una fuente bonita que no se puede leer es inútil. Prueba siempre con texto real, no con "Lorem ipsum".
+
+**Características de una fuente legible:**
+- Altura de x generosa
+- Contraste moderado entre trazos gruesos y finos
+- Espaciado entre letras equilibrado
+- Formas de letras claramente distinguibles (I, l, 1)
+
+### 3. Limita tus opciones
+
+Máximo 2-3 fuentes por proyecto. Una para títulos, otra para cuerpo, quizás una tercera para acentos.
+
+```mermaid
+flowchart LR
+    A[Proyecto] --> B[Fuente principal - Títulos]
+    A --> C[Fuente secundaria - Cuerpo]
+    A --> D[Fuente de acento - Opcional]
+    
+    B --> E[Coherencia visual]
+    C --> E
+    D --> E
+```
+
+### 4. Considera el rendimiento
+
+Cada fuente que cargas es una petición HTTP adicional. Optimiza:
+
+- Usa `font-display: swap` para evitar FOIT (Flash of Invisible Text)
+- Precarga las fuentes críticas
+- Considera usar variables de una misma familia en lugar de múltiples fuentes
+
+```css
+/* Precarga de fuentes críticas */
+<link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+
+/* Font display swap */
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter-var.woff2') format('woff2');
+  font-display: swap;
+}
+```
+
+## Combinaciones que funcionan
+
+Aquí hay algunas combinaciones probadas que puedes usar como punto de partida:
+
+| Títulos | Cuerpo | Estilo |
+|---------|--------|--------|
+| Playfair Display | Inter | Editorial elegante |
+| Space Grotesk | Inter | Moderno tech |
+| DM Serif Display | DM Sans | Contemporáneo |
+| JetBrains Mono | Inter | Developer-focused |
+| Instrument Serif | Geist | Minimalista |
+
+## Mi flujo de trabajo
+
+1. Empiezo con **Google Fonts** (gratis y fácil de implementar)
+2. Pruebo combinaciones en [Font Pair](https://fontpair.co)
+3. Ajusto tamaños y espaciados hasta que "se sienta bien"
+4. Verifico en múltiples dispositivos
+5. Reviso el rendimiento con Lighthouse
+
+```mermaid
+flowchart TD
+    A[Google Fonts] --> B[Font Pair]
+    B --> C[Ajustar escala]
+    C --> D[Test en dispositivos]
+    D --> E[Lighthouse audit]
+    E --> F{¿Aprobado?}
+    F -->|Sí| G[Producción]
+    F -->|No| C
+```
+
+## Errores comunes
+
+### Usar demasiadas fuentes
+
+> Si necesitas más de 3 fuentes, probablemente hay un problema de diseño.
+
+### Ignorar el mobile
+
+Lo que se ve bien en desktop puede ser ilegible en móvil. Siempre prueba en pantallas pequeñas.
+
+### No ajustar el line-height
+
+Un line-height muy ajustado hace el texto difícil de leer. Para cuerpo, usa entre 1.5 y 1.7.
+
+### Olvidar el contraste
+
+El texto debe tener suficiente contraste con el fondo. WCAG recomienda al menos 4.5:1 para texto normal.
+
+## Conclusión
+
+No necesitas ser diseñador para entender tipografía. Solo necesitas prestarle atención. Tu próximo proyecto se verá 10 veces mejor solo con elegir mejores fuentes.
+
+**La tipografía es la interfaz más importante de tu sitio.** Es a través de ella que los usuarios consumen tu contenido, entienden tu mensaje y deciden si quedarse o irse.
+
+¿Qué fuentes usas tú en tus proyectos?

@@ -1,0 +1,33 @@
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.marquee-track {
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.marquee-track--left {
+  animation-name: marquee-left;
+  animation-duration: 32s;
+}
+
+.marquee-track--right {
+  animation-name: marquee-right;
+  animation-duration: 38s;
+}
