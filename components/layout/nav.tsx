@@ -84,7 +84,7 @@ const SOCIAL_ITEMS: readonly {
     href: "https://github.com/Santiagx2001",
     icon: <GitHubIcon />,
   },
-  { label: "X", href: "https://x.com/", icon: <XIcon /> },
+  { label: "X", href: "https://x.com/SantiiDev", icon: <XIcon /> },
 ];
 
 function useIsMounted(): boolean {

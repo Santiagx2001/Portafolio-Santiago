@@ -1,14 +1,30 @@
 "use client";
 
-import { Github, Linkedin, Twitter } from "lucide-react";
+import { Github, Linkedin } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ComponentType, type ReactNode } from "react";
+
+type IconProps = { size?: number; strokeWidth?: number };
 
 type SocialLink = {
   label: string;
   href: string;
-  icon: typeof Github;
+  icon: ComponentType<IconProps>;
 };
+
+function XIcon({ size = 20 }: IconProps): ReactNode {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
+    </svg>
+  );
+}
 
 const SOCIAL_LINKS: readonly SocialLink[] = [
   {
@@ -23,8 +39,8 @@ const SOCIAL_LINKS: readonly SocialLink[] = [
   },
   {
     label: "X",
-    href: "https://x.com/",
-    icon: Twitter,
+    href: "https://x.com/SantiiDev",
+    icon: XIcon,
   },
 ];
 
