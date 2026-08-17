@@ -1,6 +1,12 @@
-import type { ReactNode } from "react";
+"use client";
 
-import { ShaderFlow } from "../shaders/shader-flow";
+import type { ReactNode } from "react";
+import dynamic from "next/dynamic";
+
+const ShaderFlow = dynamic(() => import("../shaders/shader-flow").then((m) => m.ShaderFlow), {
+  ssr: false,
+  loading: () => null,
+});
 
 export function PageBackdrop(): ReactNode {
   return (
