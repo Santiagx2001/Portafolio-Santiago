@@ -21,7 +21,7 @@ export async function Projects({
     <section className="relative w-full">
       <div className="mx-auto w-full max-w-275 px-6 sm:px-10">
         {withHeadline ? (
-          <FadeIn className="flex flex-col items-center gap-5 pt-12 pb-10 text-center sm:pt-20 sm:pb-14">
+          <FadeIn className="flex flex-col items-center gap-5 pt-12 pb-10 text-center sm:pt-10 sm:pb-14">
             <h2 className="font-serif text-3xl font-bold leading-[1.05] tracking-tight text-foreground md:text-4xl lg:text-5xl">
               Mis proyectos
             </h2>
