@@ -18,11 +18,11 @@ export const metadata: Metadata = createMetadata({
 export default function AboutPage(): ReactNode {
   return (
     <main id="main-content" className="flex flex-1 flex-col">
-      <section className="flex justify-center items-center mx-auto w-full max-w-275 px-6 pb-14 sm:px-10 h-auto mt-30 md:mt-0 md:h-[calc(100svh-0rem)]">
+      <section className="flex justify-center items-center mx-auto w-full max-w-275 px-6 pb-14 sm:px-10 h-auto mt-40 md:mt-50 md:h-[calc(100svh-0rem)]">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-12">
           <FadeIn className="md:col-span-8 flex flex-col gap-6">
             <h1 className="font-serif text-3xl font-bold leading-[1.05] tracking-tight text-foreground md:text-4xl lg:text-5xl">
-              ¡Hola! Soy Santiago Salazar
+              ¡Hola! Soy <br className="md:hidden" /> Santiago Salazar
             </h1>
             <p className="max-w-xl text-md leading-[1.45] tracking-tight text-foreground/65 sm:text-lg">
               Desarrollador full stack con foco en soluciones impulsadas por IA
