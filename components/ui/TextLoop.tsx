@@ -236,13 +236,13 @@ export default function TextLoop({
           {unit}
         </text>
 
-        <text className="text-loop-text" style={textStyle} fill={color} dominantBaseline="central" aria-hidden="true">
+        <text className="text-loop-text" style={textStyle} fill={color} dy="0.35em" aria-hidden="true">
           <textPath ref={headRef} href={`#${pathId}`} startOffset={0} textLength={fitLength} lengthAdjust="spacing">
             {loopText}
           </textPath>
         </text>
 
-        <text className="text-loop-text" style={textStyle} fill={color} dominantBaseline="central" aria-hidden="true">
+        <text className="text-loop-text" style={textStyle} fill={color} dy="0.35em" aria-hidden="true">
           <textPath ref={tailRef} href={`#${pathId}`} startOffset={0} textLength={fitLength} lengthAdjust="spacing">
             {loopText}
           </textPath>
