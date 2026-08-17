@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import { HeroCtas } from "./hero-ctas";
 import { FadeIn, ScaleUnblur } from "@/components/ui/motion-primitives";
+import Image from "next/image";
 
 export function Hero(): ReactNode {
   return (
@@ -15,9 +16,13 @@ export function Hero(): ReactNode {
           <ScaleUnblur className="flex justify-center md:col-start-2 md:row-start-1 md:row-span-2">
             <div className="relative aspect-square w-full max-w-60 md:max-w-105 overflow-hidden rounded-4xl border border-foreground/8 bg-background p-1.5 shadow-sm  hover:scale-102 transition-transform duration-500 hover:rotate-1">
               <div className="relative h-full w-full overflow-hidden rounded-[1.6rem]">
-                <img
-                  src="/yo-animado.png"
+                <Image
+                  src="/yo-animado.webp"
                   alt="Santiago Salazar"
+                  fill
+                  priority
+                  fetchPriority="high"
+                  sizes="(max-width: 768px) 50vw, 420px"
                   className="h-full w-full object-cover"
                 />
               </div>

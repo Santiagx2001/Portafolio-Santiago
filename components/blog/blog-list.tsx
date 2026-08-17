@@ -9,9 +9,15 @@ type BlogListProps = {
   posts: BlogPostMeta[];
   withHeadline?: boolean;
   maxItems?: number;
+  eagerImages?: boolean;
 };
 
-export function BlogList({ posts, withHeadline = false, maxItems }: BlogListProps): ReactNode {
+export function BlogList({
+  posts,
+  withHeadline = false,
+  maxItems,
+  eagerImages = false,
+}: BlogListProps): ReactNode {
   const displayPosts = maxItems ? posts.slice(0, maxItems) : posts;
 
   return (
@@ -37,7 +43,7 @@ export function BlogList({ posts, withHeadline = false, maxItems }: BlogListProp
         ) : (
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 md:gap-7">
             {displayPosts.map((post, index) => (
-              <BlogCard key={post.slug} post={post} index={index} />
+              <BlogCard key={post.slug} post={post} index={index} eager={eagerImages} />
             ))}
           </div>
         )}
@@ -66,7 +72,15 @@ export function BlogList({ posts, withHeadline = false, maxItems }: BlogListProp
   );
 }
 
-function BlogCard({ post, index }: { post: BlogPostMeta; index: number }): ReactNode {
+function BlogCard({
+  post,
+  index,
+  eager = false,
+}: {
+  post: BlogPostMeta;
+  index: number;
+  eager?: boolean;
+}): ReactNode {
   const formattedDate = new Date(post.date).toLocaleDateString("es-ES", {
     year: "numeric",
     month: "long",
@@ -80,26 +94,18 @@ function BlogCard({ post, index }: { post: BlogPostMeta; index: number }): React
         className="project-card group flex flex-col overflow-hidden rounded-3xl border border-foreground/8 bg-background"
       >
         {/* Imagen */}
-        {post.image ? (
-          <div className="relative aspect-video w-full overflow-hidden border-b border-foreground/8 bg-foreground/5">
-            {post.image.endsWith('.jpg') || post.image.endsWith('.png') ? (
-              <img
-                src={post.image}
-                alt={post.title}
-                className="h-full w-full object-cover"
-              />
+            {post.image ? (
+              <div className="relative aspect-video w-full overflow-hidden border-b border-foreground/8 bg-foreground/5">
+                <Image
+                  src={post.image}
+                  alt={post.title}
+                  fill
+                  className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  priority={eager && index < 2}
+                />
+              </div>
             ) : (
-              <Image
-                src={post.image}
-                alt={post.title}
-                fill
-                className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                priority={index < 2}
-              />
-            )}
-          </div>
-        ) : (
           <div className="flex aspect-video items-center justify-center border-b border-foreground/8 bg-foreground/5">
             <span className="text-foreground/30">Sin imagen</span>
           </div>

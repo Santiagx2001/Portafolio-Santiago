@@ -27,7 +27,7 @@ export default function BlogPage(): ReactNode {
           </p>
         </FadeIn>
       </section>
-      <BlogList posts={posts} />
+      <BlogList posts={posts} eagerImages />
       <ContactCard />
       <div className="h-12 sm:h-16" />
     </main>

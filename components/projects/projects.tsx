@@ -9,11 +9,13 @@ import { PROJECTS, type Project } from "@/lib/projects";
 export type ProjectsProps = {
   withHeadline?: boolean;
   viewMoreVisible?: boolean;
+  eagerImages?: boolean;
 };
 
 export async function Projects({
   withHeadline = false,
   viewMoreVisible = false,
+  eagerImages = false,
 }: ProjectsProps): Promise<ReactNode> {
   const items = viewMoreVisible ? PROJECTS.slice(0, 4) : PROJECTS;
 
@@ -40,7 +42,12 @@ export async function Projects({
         ) : (
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-7">
             {items.map((project, index) => (
-              <ProjectCard key={project.slug} project={project} index={index} />
+              <ProjectCard
+                key={project.slug}
+                project={project}
+                index={index}
+                eager={eagerImages}
+              />
             ))}
           </div>
         )}
@@ -67,9 +74,11 @@ export async function Projects({
 function ProjectCard({
   project,
   index,
+  eager = false,
 }: {
   project: Project;
   index: number;
+  eager?: boolean;
 }): ReactNode {
   const Icon = project.icon;
 
@@ -91,7 +100,7 @@ function ProjectCard({
             fill
             className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
             sizes="(max-width: 768px) 100vw, 50vw"
-            priority={index < 2}
+            priority={eager && index < 2}
           />
           {/* Overlay on hover */}
           <div className="absolute inset-0 flex items-center justify-center bg-foreground/0 opacity-0 transition-all duration-300 group-hover:bg-foreground/10 group-hover:opacity-100">

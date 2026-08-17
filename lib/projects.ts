@@ -20,7 +20,7 @@ export const PROJECTS: Project[] = [
     category: "Sitio web",
     technologies: ["Next.js", "TypeScript", "Tailwind"],
     liveUrl: "https://ziro.team",
-    image: "/projects/ziro-team.png",
+    image: "/projects/ziro-team.webp",
     icon: Globe,
   },
   {
@@ -30,7 +30,7 @@ export const PROJECTS: Project[] = [
     category: "E-commerce",
     technologies: ["React", "Node.js", "MongoDB"],
     liveUrl: "https://rymgas.com",
-    image: "/projects/rymgas.png",
+    image: "/projects/rymgas.webp",
     icon: ShoppingCart,
   },
 ];

@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
@@ -87,9 +88,12 @@ export default async function BlogPostPage({ params }: Props): Promise<ReactNode
           {/* Imagen destacada */}
           {post.image && (
             <div className="relative aspect-video w-full overflow-hidden rounded-3xl border border-foreground/8 bg-foreground/5">
-              <img
+              <Image
                 src={post.image}
                 alt={post.title}
+                fill
+                priority
+                sizes="(max-width: 768px) 100vw, 1024px"
                 className="h-full w-full object-cover"
               />
             </div>
