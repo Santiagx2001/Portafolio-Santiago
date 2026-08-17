@@ -1,5 +1,5 @@
 {
-  "name": "Santiago Salazar — Portfolio",
+  "name": "Santiago Salazar - Portfolio",
   "short_name": "Santiago",
   "description": "Portafolio de Santiago Salazar, ingeniero de software & diseñador gráfico.",
   "start_url": "/",
@@ -8,14 +8,9 @@
   "theme_color": "#0a0a0a",
   "icons": [
     {
-      "src": "/icon.svg",
+      "src": "/favicon.png",
       "sizes": "any",
-      "type": "image/svg+xml"
-    },
-    {
-      "src": "/apple-icon.svg",
-      "sizes": "180x180",
-      "type": "image/svg+xml"
+      "type": "image/png"
     }
   ]
 }
