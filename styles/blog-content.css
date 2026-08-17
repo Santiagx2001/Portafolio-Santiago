@@ -49,7 +49,7 @@
   font-size: 1rem;
   line-height: 1.7;
   letter-spacing: -0.01em;
-  color: rgb(255 255 255 / 0.85);
+  color: color-mix(in srgb, var(--foreground) 85%, transparent);
 }
 
 @media (min-width: 640px) {
@@ -85,7 +85,7 @@
   font-size: 1.125rem;
   font-style: italic;
   line-height: 1.625;
-  color: rgb(255 255 255 / 0.8);
+  color: color-mix(in srgb, var(--foreground) 80%, transparent);
 }
 
 /* Listas */
@@ -105,7 +105,7 @@
   margin-bottom: 0.5rem;
   font-size: 1rem;
   line-height: 1.7;
-  color: rgb(255 255 255 / 0.85);
+  color: color-mix(in srgb, var(--foreground) 85%, transparent);
 }
 
 @media (min-width: 640px) {
@@ -115,7 +115,7 @@
 }
 
 .blog-content li::marker {
-  color: rgb(255 255 255 / 0.5);
+  color: color-mix(in srgb, var(--foreground) 50%, transparent);
 }
 
 /* Task lists (GFM) */
@@ -127,14 +127,14 @@
 .blog-content input[type="checkbox"] {
   margin-right: 0.5rem;
   border-radius: 0.25rem;
-  border: 1px solid rgb(255 255 255 / 0.3);
-  background-color: rgb(255 255 255 / 0.05);
+  border: 1px solid color-mix(in srgb, var(--foreground) 30%, transparent);
+  background-color: color-mix(in srgb, var(--foreground) 5%, transparent);
 }
 
 /* Código inline - solo si no tiene clase de lenguaje */
 .blog-content code:not([class*="language-"]) {
   border-radius: 0.25rem;
-  background-color: rgb(255 255 255 / 0.1);
+  background-color: color-mix(in srgb, var(--foreground) 10%, transparent);
   padding: 0.125rem 0.375rem;
   font-size: 0.875rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -146,8 +146,8 @@
   margin: 1.5rem 0;
   overflow-x: auto;
   border-radius: 0.5rem;
-  border: 1px solid rgb(255 255 255 / 0.1);
-  background-color: rgb(255 255 255 / 0.05);
+  border: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
+  background-color: color-mix(in srgb, var(--foreground) 5%, transparent);
   padding: 1rem;
 }
 
@@ -166,13 +166,13 @@
 .blog-content [data-rehype-pretty-code-title] {
   border-top-left-radius: 0.5rem;
   border-top-right-radius: 0.5rem;
-  border: 1px solid rgb(255 255 255 / 0.1);
+  border: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
   border-bottom: 0;
-  background-color: rgb(255 255 255 / 0.05);
+  background-color: color-mix(in srgb, var(--foreground) 5%, transparent);
   padding: 0.5rem 1rem;
   font-size: 0.875rem;
   font-weight: 500;
-  color: rgb(255 255 255 / 0.7);
+  color: color-mix(in srgb, var(--foreground) 70%, transparent);
 }
 
 .blog-content [data-rehype-pretty-code-figure] pre {
@@ -198,15 +198,15 @@
   width: 100%;
   overflow: hidden;
   border-radius: 0.5rem;
-  border: 1px solid rgb(255 255 255 / 0.1);
+  border: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
 }
 
 .blog-content thead {
-  background-color: rgb(255 255 255 / 0.05);
+  background-color: color-mix(in srgb, var(--foreground) 5%, transparent);
 }
 
 .blog-content th {
-  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+  border-bottom: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
   padding: 0.75rem 1rem;
   text-align: left;
   font-size: 0.875rem;
@@ -215,10 +215,10 @@
 }
 
 .blog-content td {
-  border-bottom: 1px solid rgb(255 255 255 / 0.05);
+  border-bottom: 1px solid color-mix(in srgb, var(--foreground) 5%, transparent);
   padding: 0.75rem 1rem;
   font-size: 0.875rem;
-  color: rgb(255 255 255 / 0.8);
+  color: color-mix(in srgb, var(--foreground) 80%, transparent);
 }
 
 .blog-content tr:last-child td {
@@ -230,7 +230,7 @@
 }
 
 .blog-content tbody tr:hover {
-  background-color: rgb(255 255 255 / 0.05);
+  background-color: color-mix(in srgb, var(--foreground) 5%, transparent);
 }
 
 /* Imágenes */
@@ -238,18 +238,18 @@
   margin: 2rem 0;
   max-width: 100%;
   border-radius: 0.5rem;
-  border: 1px solid rgb(255 255 255 / 0.1);
+  border: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
 }
 
 /* Horizontal rule */
 .blog-content hr {
   margin: 3rem 0;
-  border-color: rgb(255 255 255 / 0.1);
+  border-color: color-mix(in srgb, var(--foreground) 10%, transparent);
 }
 
 /* Strikethrough (GFM) */
 .blog-content del {
-  color: rgb(255 255 255 / 0.5);
+  color: color-mix(in srgb, var(--foreground) 50%, transparent);
 }
 
 /* Mermaid diagrams - contenedores */
