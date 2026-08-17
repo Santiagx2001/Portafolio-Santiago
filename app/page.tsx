@@ -9,7 +9,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = createMetadata({
-  title: "Inicio",
+  title: "Portafolio | Santiago Salazar",
   description: `Bienvenido a ${siteConfig.name}. ${siteConfig.description}`,
   path: "/",
 });
