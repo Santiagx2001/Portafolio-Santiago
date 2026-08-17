@@ -6,7 +6,7 @@ import Image from "next/image";
 
 export function Hero(): ReactNode {
   return (
-    <section className="relative w-full h-svh md:h-[calc(100svh-100px)] flex items-center justify-center">
+    <section className="relative w-full min-h-svh md:min-h-[calc(100svh-100px)] flex items-center justify-center">
       <div className="mx-auto w-full max-w-275 px-6 pt-35 pb-24 sm:px-10 sm:pt-56 sm:pb-32">
         <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-2 md:gap-0">
           <p className="text-lg md:text-2xl leading-tight tracking-tight text-center md:text-start font-medium text-foreground md:col-start-1 md:row-start-1">
