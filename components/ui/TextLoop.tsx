@@ -26,16 +26,21 @@ type TextLoopProps = {
   pauseOnHover?: boolean;
   className?: string;
   style?: React.CSSProperties;
+  viewWidth?: number;
+  viewHeight?: number;
 };
 
-const VIEW_W = 1200;
-const VIEW_H = 200;
-const CX = VIEW_W / 2;
-const CY = VIEW_H / 2;
-const EDGE_PAD = 6;
-
-const buildPath = (shape: Shape, curviness: number, ribbonWidth: number): string => {
+const buildPath = (
+  shape: Shape,
+  curviness: number,
+  ribbonWidth: number,
+  viewWidth: number,
+  viewHeight: number
+): string => {
   const c = Math.max(0, curviness);
+  const CX = viewWidth / 2;
+  const CY = viewHeight / 2;
+  const EDGE_PAD = 6;
   const room = Math.max(20, CY - Math.max(0, ribbonWidth) / 2 - EDGE_PAD);
 
   switch (shape) {
@@ -57,14 +62,14 @@ const buildPath = (shape: Shape, curviness: number, ribbonWidth: number): string
     }
     case "arch": {
       const rise = Math.min(120 + c * 1.1, room * 2);
-      return `M 120 ${CY + rise / 2} Q ${CX} ${CY - rise * 1.5} ${VIEW_W - 120} ${CY + rise / 2}`;
+      return `M 120 ${CY + rise / 2} Q ${CX} ${CY - rise * 1.5} ${viewWidth - 120} ${CY + rise / 2}`;
     }
     case "line":
-      return `M -320 ${CY} L ${VIEW_W + 320} ${CY}`;
+      return `M -320 ${CY} L ${viewWidth + 320} ${CY}`;
     case "wave":
     default: {
       const a = Math.min(c * 2.2, room * 2);
-      return `M -320 ${CY} Q -160 ${CY - a} 0 ${CY} T 320 ${CY} T 640 ${CY} T 960 ${CY} T 1280 ${CY} T ${VIEW_W + 320} ${CY}`;
+      return `M -320 ${CY} Q -160 ${CY - a} 0 ${CY} T 320 ${CY} T 640 ${CY} T 960 ${CY} T 1280 ${CY} T ${viewWidth + 320} ${CY}`;
     }
   }
 };
@@ -88,6 +93,8 @@ export default function TextLoop({
   pauseOnHover = true,
   className = "",
   style = {},
+  viewWidth = 1200,
+  viewHeight = 200,
 }: TextLoopProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
@@ -100,7 +107,10 @@ export default function TextLoop({
   const rawId = useId();
   const pathId = `text-loop-${rawId.replace(/:/g, "")}`;
 
-  const d = useMemo(() => path || buildPath(shape, curviness, ribbonWidth), [path, shape, curviness, ribbonWidth]);
+  const d = useMemo(
+    () => path || buildPath(shape, curviness, ribbonWidth, viewWidth, viewHeight),
+    [path, shape, curviness, ribbonWidth, viewWidth, viewHeight]
+  );
 
   const unit = useMemo(() => {
     const base = uppercase ? String(text).toUpperCase() : String(text);
@@ -198,7 +208,7 @@ export default function TextLoop({
     <div ref={rootRef} className={`text-loop ${className}`.trim()} style={style}>
       <svg
         className="text-loop-svg"
-        viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
+        viewBox={`0 0 ${viewWidth} ${viewHeight}`}
         preserveAspectRatio="xMidYMid meet"
         role="img"
         aria-label={text}
