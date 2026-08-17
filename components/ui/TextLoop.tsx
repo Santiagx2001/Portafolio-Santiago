@@ -102,7 +102,7 @@ export default function TextLoop({
   const headRef = useRef<SVGTextPathElement>(null);
   const tailRef = useRef<SVGTextPathElement>(null);
 
-  const [metrics, setMetrics] = useState({ length: 0, reps: 1 });
+  const [metrics, setMetrics] = useState({ length: 0, unitWidth: 0, reps: 1 });
 
   const rawId = useId();
   const pathId = `text-loop-${rawId.replace(/:/g, "")}`;
@@ -143,7 +143,11 @@ export default function TextLoop({
       if (!length) return;
 
       const reps = unitWidth > 0 ? Math.max(1, Math.round(length / unitWidth)) : 1;
-      setMetrics((prev) => (prev.length === length && prev.reps === reps ? prev : { length, reps }));
+      setMetrics((prev) =>
+        prev.length === length && prev.unitWidth === unitWidth && prev.reps === reps
+          ? prev
+          : { length, unitWidth, reps }
+      );
     };
 
     measure();
@@ -157,13 +161,17 @@ export default function TextLoop({
   }, [d, unit, fontSize, fontWeight, letterSpacing]);
 
   useEffect(() => {
-    const { length } = metrics;
+    const { length, unitWidth, reps } = metrics;
+    // El período del loop es el ancho real de una copia del texto.
+    // Cuando reps > 1, cada copia se fuerza a la longitud del path (textLength).
+    // Cuando reps === 1, la copia es más ancha que el path: el período es el ancho natural.
+    const period = reps > 1 ? length : unitWidth;
     const head = headRef.current;
     const tail = tailRef.current;
-    if (!head || !tail || !length) return undefined;
+    if (!head || !tail || !period) return undefined;
 
     const apply = (offset: number) => {
-      const partner = offset >= 0 ? offset - length : offset + length;
+      const partner = offset >= 0 ? offset - period : offset + period;
       head.setAttribute("startOffset", String(offset));
       tail.setAttribute("startOffset", String(partner));
     };
@@ -176,8 +184,8 @@ export default function TextLoop({
 
     const state = { offset: 0 };
     const tween = gsap.to(state, {
-      offset: direction === "reverse" ? -length : length,
-      duration: length / speed,
+      offset: direction === "reverse" ? -period : period,
+      duration: period / speed,
       ease: "none",
       repeat: -1,
       onUpdate: () => apply(state.offset),
@@ -202,7 +210,7 @@ export default function TextLoop({
   }, [metrics, speed, direction, pauseOnHover]);
 
   const loopText = unit.repeat(metrics.reps);
-  const fitLength = metrics.length || undefined;
+  const fitLength = metrics.reps > 1 ? metrics.length : undefined;
 
   return (
     <div ref={rootRef} className={`text-loop ${className}`.trim()} style={style}>

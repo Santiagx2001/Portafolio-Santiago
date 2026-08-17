@@ -41,11 +41,11 @@ function useIsMobile(): boolean {
 
 export function QuoteLoop(): ReactNode {
   const isMobile = useIsMobile();
-  const fontSize = isMobile ? 36 : 22;
-  const ribbonWidth = isMobile ? 80 : 60;
+  const fontSize = isMobile ? 60 : 22;
+  const ribbonWidth = isMobile ? 150 : 60;
   const viewWidth = isMobile ? 600 : 1200;
-  const viewHeight = isMobile ? 200 : 200;
-  const curviness = isMobile ? 30 : 60;
+  const viewHeight = isMobile ? 300 : 200;
+  const curviness = isMobile ? 40 : 60;
 
   return (
     <section className="relative w-full overflow-hidden">
