@@ -8,7 +8,7 @@ import "./stack.css";
 
 type Chip = {
   label: string;
-  slug: string;
+  slug?: string;
   bg: string;
   fg: string;
   iconUrl?: string;
@@ -17,6 +17,7 @@ type Chip = {
 const CHIPS: Chip[] = [
   { label: "React", slug: "react", bg: "#1FB6CB", fg: "#ffffff" },
   { label: "Next.js", slug: "nextdotjs", bg: "#1f1f1f", fg: "#ffffff" },
+  { label: "Vite", slug: "vite", bg: "#646CFF", fg: "#ffffff" },
   {
     label: "TypeScript",
     slug: "typescript",
@@ -35,8 +36,14 @@ const CHIPS: Chip[] = [
     fg: "#ffffff",
   },
   { label: "Prisma", slug: "prisma", bg: "#2D3748", fg: "#ffffff" },
+  { label: "SQLAlchemy", slug: "sqlalchemy", bg: "#D71F00", fg: "#ffffff" },
   { label: "PostgreSQL", slug: "postgresql", bg: "#4169E1", fg: "#ffffff" },
+  { label: "MySQL", slug: "mysql", bg: "#4479A1", fg: "#ffffff" },
+  { label: "MongoDB", slug: "mongodb", bg: "#47A248", fg: "#ffffff" },
   { label: "Docker", slug: "docker", bg: "#2496ED", fg: "#ffffff" },
+  { label: "Git/Gitflow", slug: "git", bg: "#F05032", fg: "#ffffff" },
+  { label: "CI/CD", slug: "githubactions", bg: "#2088FF", fg: "#ffffff" },
+  { label: "AWS", bg: "#232F3E", fg: "#ffffff", iconUrl: "/logos/aws.svg" },
 ];
 
 const CHIP_RADIUS = 14;
@@ -126,7 +133,7 @@ function ChipPill({ chip }: { chip: Chip }): ReactNode {
         aria-hidden="true"
       >
         <img
-          src={chip.iconUrl ?? `https://cdn.simpleicons.org/${chip.slug}`}
+          src={chip.iconUrl ?? (chip.slug ? `https://cdn.simpleicons.org/${chip.slug}` : "")}
           alt=""
           width={18}
           height={18}
