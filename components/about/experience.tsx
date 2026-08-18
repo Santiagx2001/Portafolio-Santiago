@@ -45,7 +45,9 @@ const ENTRIES: Entry[] = [
       "Sistema del Consultorio Jurídico (casos, usuarios, reportes)",
       "Bolsa de empleo universitaria con flujos de conexión laboral",
       "Optimización de reclutamiento de navieras: menores tiempos de carga, despliegue en AWS",
+      "App de gestión de horas de prácticas con aprendices (Valle del Software)",
       "Participación en la v2 de Sicop (sistema jurídico escalable)",
+      "Prototipé un sistema con OpenClaw para automatizar agentes de desarrollo",
     ],
   },
   {

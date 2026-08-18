@@ -41,9 +41,9 @@ export default function AboutPage(): ReactNode {
                 cada producto se sienta cuidado, de lo visual a la arquitectura.
               </p>
               <p>
-                Sumo cerca de{" "}
+                Cuento con{" "}
                 <strong className="font-semibold text-foreground">
-                  un año y medio de experiencia
+                  dos años de experiencia
                 </strong>{" "}
                 en proyectos reales. Construyo aplicaciones full stack con{" "}
                 <strong className="font-semibold text-foreground">
@@ -59,7 +59,12 @@ export default function AboutPage(): ReactNode {
                 </strong>
                 . Mi flujo es nativo de IA: prototipos rápidos con LLMs, agentes
                 y skills especializadas que reducen el tiempo operativo de mis
-                equipos.
+                equipos. Me interesa especialmente{" "}
+                <strong className="font-semibold text-foreground">
+                  aprender sobre sistemas de IA, agentes
+                </strong>{" "}
+                y nuevas formas de integrar estas tecnologías en productos
+                reales.
               </p>
               <p>
                 Trabajo con{" "}
@@ -70,16 +75,15 @@ export default function AboutPage(): ReactNode {
                 <strong className="font-semibold text-foreground">
                   liderazgo horizontal
                 </strong>{" "}
-                y criterio para llevar ideas de cero a producción. Aprendo de
-                forma continua: he asistido al{" "}
+                y{" "}
                 <strong className="font-semibold text-foreground">
-                  AWS Community Day Bogotá
-                </strong>{" "}
-                y al{" "}
-                <strong className="font-semibold text-foreground">
-                  Go Fest Bogotá
+                  disposición para asumir nuevos retos
                 </strong>
-                . Español nativo e inglés A2, suficiente para leer
+                , llevando ideas desde su concepción hasta soluciones
+                funcionales en producción. Tengo un fuerte compromiso con el
+                aprendizaje continuo: exploro nuevas tecnologías, herramientas
+                y buenas prácticas para mejorar la forma en que desarrollo
+                software. Español nativo e inglés A2, suficiente para leer
                 documentación técnica.
               </p>
             </div>
